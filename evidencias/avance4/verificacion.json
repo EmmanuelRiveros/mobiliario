@@ -1,0 +1,38 @@
+{
+  "comprobaciones": 27,
+  "resultados": [
+    "API: inventario rechazado sin sesión (401) y con rol cliente (403).",
+    "Rutas protegidas redirigen a Entrar sin mostrar reservas.",
+    "El panel rechaza la sesión de un cliente y no muestra opciones administrativas.",
+    "Formulario muestra errores junto a los campos y no guarda datos incompletos.",
+    "Alta del artículo desde el formulario y detalle confirmado.",
+    "El alta aparece en el portal React usando el mismo servicio y MySQL.",
+    "Edición de nombre y precio reflejada en el portal sin modificar la base de datos.",
+    "Desactivación desde el panel retira el artículo del portal y conserva la ficha administrativa.",
+    "CanDeactivate permite quedarse o descartar un formulario modificado.",
+    "Identificador inexistente muestra pantalla de no encontrado.",
+    "Cerrar sesión elimina las opciones y abandona inmediatamente la pantalla protegida.",
+    "Sin errores JavaScript en el recorrido.",
+    "Reserva creada desde el panel con cliente, fechas, artículo, cantidad y cotización real.",
+    "Regla real 409 impide bajar de 12 a 1 las existencias con dos piezas reservadas; la cantidad permanece intacta.",
+    "Ajuste válido actualiza total e historial sin recarga manual.",
+    "Entrega registrada con fecha y hora del servicio y cobros de renta y garantía.",
+    "Recolección registra una pieza buena y una dañada; el servicio calcula el cargo y bloquea el daño.",
+    "Devolución exacta de garantía después del cargo y rechazo del duplicado (409).",
+    "Mantenimiento crea un bloqueo, permite abrir su detalle y registrar el último día fuera de servicio.",
+    "Calendario muestra entregas, recolecciones y disponibilidad por artículo.",
+    "Cancelación administrativa confirmada actualiza el estado y libera el apartado.",
+    "Tablero consulta métricas reales, rentas cobradas, demanda y piezas fuera de servicio.",
+    "Listado vacío explica que los filtros no tienen resultados.",
+    "Fallo de red simulado para la prueba muestra error y Reintentar recupera el listado real.",
+    "Consulta lenta simulada muestra el estado de carga.",
+    "Credencial alterada recibe 401 real, se borra y regresa al inicio de sesión sin datos protegidos.",
+    "Sin errores JavaScript en el recorrido operativo."
+  ],
+  "dominio": {
+    "pruebas": 33,
+    "aprobadas": 33
+  },
+  "datos": "MySQL real; errores 503 y latencia simulados solo en sus pruebas de estado",
+  "erroresJavaScript": []
+}

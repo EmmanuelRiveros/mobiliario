@@ -1,3 +1,7 @@
+# Avance 4 Panel administrativo de Mesa Abierta
+
+La aplicación del personal está en [administracion](administracion/README.md), rama `feat-administracion`. Se ejecuta en localhost:5173 y comparte el servicio de localhost:3000 con el portal React de localhost:5174. Consulta las [notas de arranque](docs/notas-avance4.md), el [mapa de pantallas](docs/mapa-avance4.md) y el [guion del video](docs/guion-avance4.md).
+
 # Avance 2 Servicio central y seguridad
 
 Proyecto 1 Renta de Mobiliario y Equipo para Eventos de Emmanuel Riveros, matrícula 00000240694. El dominio del avance 1 se conserva sin cambios. Este avance agrega HTTP, MySQL real, migraciones, validación, dos roles y documentación interactiva.

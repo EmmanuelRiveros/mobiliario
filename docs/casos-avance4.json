@@ -1,0 +1,62 @@
+[
+  [
+    "Registrar artículo",
+    "Artículos → Registrar artículo",
+    "POST /articulos"
+  ],
+  [
+    "Editar y desactivar catálogo",
+    "Ficha y edición del artículo",
+    "PUT /articulos/:id"
+  ],
+  [
+    "Ajustar existencias con motivo",
+    "Inventario → artículo → Ajustar existencias",
+    "POST /articulos/:id/ajustes"
+  ],
+  [
+    "Bloquear y resolver mantenimiento",
+    "Inventario → artículo; Fuera de servicio → bloqueo",
+    "POST /bloqueos; PATCH /bloqueos/:id"
+  ],
+  [
+    "Ver calendario de ocupación",
+    "Calendario",
+    "GET /calendario"
+  ],
+  [
+    "Consultar y filtrar reservas",
+    "Reservas y detalle",
+    "GET /reservas; GET /reservas/:id"
+  ],
+  [
+    "Registrar entrega y cobros",
+    "Detalle de reserva → Registrar entrega",
+    "POST /reservas/:id/entrega"
+  ],
+  [
+    "Registrar recolección y daños",
+    "Detalle de reserva → Registrar recolección y daños",
+    "POST /reservas/:id/recoleccion"
+  ],
+  [
+    "Devolver garantía",
+    "Detalle de reserva → Devolver garantía",
+    "POST /reservas/:id/devoluciones-deposito"
+  ],
+  [
+    "Cancelar una reserva",
+    "Detalle de reserva → Cancelar reserva",
+    "POST /reservas/:id/cancelacion"
+  ],
+  [
+    "Ver resumen del negocio",
+    "Resumen",
+    "GET /resumen"
+  ],
+  [
+    "Crear reserva administrativa",
+    "Reservas → Crear reserva",
+    "GET /usuarios; POST /cotizaciones; POST /reservas"
+  ]
+]

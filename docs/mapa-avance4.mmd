@@ -1,0 +1,14 @@
+flowchart TB
+  Acceso[Entrar] --> Permiso{Administrador válido}
+  Permiso -->|No| Acceso
+  Permiso -->|Sí| Navegacion[Panel Mesa Abierta]
+  Navegacion --> Resumen[Resumen del negocio]
+  Navegacion --> Catalogo[Artículos: listado, ficha, alta y edición]
+  Catalogo --> Estado[Desactivar o reactivar]
+  Navegacion --> Inventario[Inventario: disponibilidad y ajustes]
+  Inventario --> Mantenimiento[Bloqueos y resolución]
+  Navegacion --> Reservas[Reservas: filtros, alta y detalle]
+  Reservas --> Operaciones[Entrega, recolección, daños, garantía y cancelación]
+  Navegacion --> Calendario[Calendario de ocupación]
+  Panel[Panel Angular :5173] --> Servicio[Servicio HTTP y MySQL :3000]
+  Portal[Portal React :5174] --> Servicio
