@@ -1,3 +1,7 @@
+# Avance 5 Aplicación móvil y cierre
+
+La aplicación Android del personal está en [movil](movil/README.md). [Notas de ejecución](docs/notas-avance5.md), [guion del video](docs/guion-avance5.md) y [cierre del proyecto](docs/cierre-avance5.md). Rama de entrega: `feat-movil`. El servicio usa ahora el puerto **3001** para coexistir con el backend del gimnasio; configurar portal, panel y teléfono con esa dirección como indican las notas. Los apartados históricos conservan la configuración de sus avances.
+
 # Avance 4 Panel administrativo de Mesa Abierta
 
 La aplicación del personal está en [administracion](administracion/README.md), rama `feat-administracion`. Se ejecuta en localhost:5173 y comparte el servicio de localhost:3000 con el portal React de localhost:5174. Consulta las [notas de arranque](docs/notas-avance4.md), el [mapa de pantallas](docs/mapa-avance4.md) y el [guion del video](docs/guion-avance4.md).

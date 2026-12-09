@@ -1,0 +1,12 @@
+{
+  "tipo": "Pruebas aisladas del adaptador con dobles de Camera; no son una prueba en aparato real",
+  "resultados": [
+    "Navegador sin capacidad nativa: alternativa explícita",
+    "Permiso rechazado: aviso y alternativa, sin abrir cámara",
+    "Cancelación: aviso recuperable",
+    "Cámara ausente: alternativa escrita",
+    "Respuesta sin imagen: no se presenta una foto inexistente",
+    "Falla al consultar permiso: no se cae la captura",
+    "Captura autorizada: retorna imagen y formato"
+  ]
+}

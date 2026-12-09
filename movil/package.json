@@ -1,0 +1,30 @@
+{
+  "name": "mesa-abierta-movil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost --port 5180 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "android:sync": "npm run build && cap sync android",
+    "android:abrir": "cap open android",
+    "test": "node tests/ejecutar.mjs && node tests/cruzado.mjs && node tests/camara.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/camera": "^8.2.6",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.3",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.5",
+    "playwright": "^1.62.1"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
+  }
+}

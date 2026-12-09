@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-09",
+  "web": 17,
+  "interfacesCruzadas": 2,
+  "adaptadorCamaraAislado": 7,
+  "pruebasDominio": 33,
+  "archivosDominioIdenticosAlAvance1": 5,
+  "APK": {
+    "tipo": "Depuración Android",
+    "firma": "Verificada mediante apksigner, esquema V2",
+    "sha256": "3bd694e8d4fe57ba6f571223345f1c713e19724e6f2e74c43dbb0b0704d4c1fe"
+  },
+  "validacionFisica": "Pendiente de capturas del Android real del alumno; no se ha completado",
+  "emulador": "Se instaló el APK, pero el sistema Android del emulador dejó de responder. No se registra como una prueba funcional aprobada.",
+  "simulaciones": [
+    "Respuesta HTTP 503",
+    "Respuesta HTTP 401 de expiración",
+    "Desconexión del navegador",
+    "Siete casos del adaptador con dobles del complemento Camera"
+  ],
+  "datosReales": [
+    "Servicio central y MySQL",
+    "Autenticación y autorización HTTP 403",
+    "Entrega y recolección",
+    "Estado visto por cliente y administrador",
+    "Interfaces Angular y React"
+  ]
+}

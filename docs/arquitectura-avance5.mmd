@@ -1,0 +1,9 @@
+flowchart TB
+ D[Dominio avance 1] --> S[Servicio HTTP avance 2]
+ S --> DB[(MySQL)]
+ P[Portal React avance 3] --> S
+ A[Panel Angular avance 4] --> S
+ M[App Capacitor avance 5] --> S
+ M --> L[Fotografías y notas privadas locales]
+ H[compartido/http.ts] -.-> P
+ H -.-> M

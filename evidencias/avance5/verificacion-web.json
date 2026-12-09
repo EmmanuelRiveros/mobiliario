@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-09",
+  "origen": "Chrome con viewport móvil; no es evidencia de aparato físico",
+  "resultados": [
+    "Sin sesión: no se muestra una reserva protegida.",
+    "La conexión se configura y guarda desde la interfaz.",
+    "Se rechaza el rol cliente sin menú operativo.",
+    "El administrador consulta las reservas reales y puede filtrar por folio.",
+    "La ficha recupera dirección, cliente y piezas del servicio.",
+    "Sin cámara nativa se avisa y se ofrece la nota escrita.",
+    "La alternativa escrita se guarda y se asocia a la reserva y a la cuenta.",
+    "Entrega desde la interfaz móvil: estado real entregada visible para el cliente.",
+    "La validación de piezas evita enviar una suma incompleta.",
+    "Recolección móvil: una buena y una dañada; cargo calculado por el dominio, visible en ambas cuentas.",
+    "La API rechaza operaciones de ruta con token de cliente (403).",
+    "El filtro sin resultados muestra explicación.",
+    "Error 503 simulado: mensaje y reintento recuperan el listado.",
+    "La evidencia guardada sigue accesible sin red en la sesión abierta.",
+    "Las notas persisten tras recargar y volver a autenticar la misma cuenta.",
+    "Un 401 de la sesión vigente elimina el acceso operativo.",
+    "Sin errores JavaScript en el recorrido probado."
+  ],
+  "errores": [],
+  "reserva": "R-ee7b9dde-d6d1-409c-bea0-b09e60135284",
+  "simulado": [
+    "Respuesta HTTP 503",
+    "Respuesta HTTP 401",
+    "Desconexión del navegador"
+  ],
+  "real": "Autenticación, permisos HTTP, entrega, recolección y persistencia web"
+}

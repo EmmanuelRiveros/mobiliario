@@ -6,3 +6,10 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Instalables y material local de entrega
+entregables/
+*.jks
+*.keystore
+*.apk
+*.aab

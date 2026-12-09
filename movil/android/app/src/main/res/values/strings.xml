@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mesa Abierta en ruta</string>
+    <string name="title_activity_main">Mesa Abierta en ruta</string>
+    <string name="package_name">mx.itson.mesaabierta.ruta</string>
+    <string name="custom_url_scheme">mx.itson.mesaabierta.ruta</string>
+</resources>
