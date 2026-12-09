@@ -13,3 +13,8 @@ entregables/
 *.keystore
 *.apk
 *.aab
+
+# Evidencia y reportes con fotografía reservados al ámbito local
+evidencias/avance5/14-android-fotografia-guardada.png
+docs/Avance5_00000240694.docx
+docs/Avance5_00000240694.pdf
