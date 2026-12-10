@@ -8,14 +8,13 @@ import type {
   Usuario,
 } from "../../../src/dominio/modelo";
 
-type Sobre<T> =
-  | { ok: true; datos: T }
-  | { ok: false; error: { codigo: string; mensaje: string } };
-export type Sesion = {
-  usuario: Usuario;
-  token: string;
-  expiraEnSegundos: number;
-};
+import {
+  credencialGuardada,
+  borrarSesion,
+  servidor,
+  type Sesion,
+} from "../sesion/almacen";
+export { claveSesion, eventoSesion, type Sesion } from "../sesion/almacen";
 export type Filtros = {
   nombre?: string;
   categoria?: string;
@@ -26,8 +25,6 @@ type Solicitud = { periodo: Periodo; lineas: LineaSolicitud[] };
 type Credenciales = { correo: string; password: string };
 type Registro = Credenciales & Pick<Usuario, "nombre" | "telefono">;
 
-export const claveSesion = "mesa-abierta.sesion";
-export const eventoSesion = "mesa-abierta:sesion-expirada";
 export { ErrorApi } from "../../../compartido/http";
 import { crearClienteHttp } from "../../../compartido/http";
 
@@ -36,12 +33,9 @@ function ruta(path: string, query?: Record<string, string>) {
 }
 
 const pedir = crearClienteHttp({
-  base: () => import.meta.env.VITE_API_URL ?? "",
-  sesion: () => sessionStorage.getItem(claveSesion),
-  expirar: () => {
-    sessionStorage.removeItem(claveSesion);
-    window.dispatchEvent(new Event(eventoSesion));
-  },
+  base: servidor,
+  sesion: credencialGuardada,
+  expirar: () => borrarSesion(),
 });
 
 export const api = {

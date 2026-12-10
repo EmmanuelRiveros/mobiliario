@@ -8,7 +8,7 @@
   "APK": {
     "tipo": "Depuración Android",
     "firma": "Verificada mediante apksigner, esquema V2",
-    "sha256": "3bd694e8d4fe57ba6f571223345f1c713e19724e6f2e74c43dbb0b0704d4c1fe"
+    "sha256": "8b3cfa32a34717f3ee1384ae18a50f742a3644d6e4f0dd66de98c4e0a3f3f1ba"
   },
   "validacionFisica": {
     "recibido": [
@@ -36,5 +36,14 @@
     "Entrega y recolección",
     "Estado visto por cliente y administrador",
     "Interfaces Angular y React"
-  ]
+  ],
+  "regresionSesiones": {
+    "fecha": "2026-12-09",
+    "portal": 12,
+    "movil": 10,
+    "camaraAislada": 7,
+    "entorno": "Navegadores aislados con API real. Vencimiento local del portal y HTTP 401 móvil simulados. Sin modificar datos de negocio.",
+    "cambios": "Portal: sesión compartida entre pestañas con vencimiento absoluto y cierre sincronizado. Móvil: Volver desde Conexión y guardar la misma dirección conservan la sesión.",
+    "apk": "APK actualizado compilado y firma verificada. La nueva compilación queda pendiente de comprobar en teléfono; las evidencias físicas previas corresponden a la compilación anterior."
+  }
 }

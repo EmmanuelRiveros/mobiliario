@@ -130,6 +130,7 @@ async function mostrar() {
   let ruta = location.hash.slice(1) || "/reservas";
   if (!base) ruta = "/configuracion";
   else if (!usuario() && ruta !== "/configuracion") ruta = "/entrar";
+  if (usuario() && ruta === "/entrar") ruta = "/reservas";
   if (ruta === "/configuracion") {
     configuracion();
     return;
@@ -169,7 +170,7 @@ async function mostrar() {
 function configuracion() {
   app.innerHTML =
     encabezado("Conexión al servicio") +
-    `<p>Usa la dirección de la computadora que ejecuta el servicio. El teléfono y la computadora deben estar en la misma red.</p><form id="conexion"><label>Dirección del servicio<input type="url" name="url" required value="${esc(base)}" placeholder="http://192.168.100.39:3001" autocapitalize="none" spellcheck="false"></label><p class="ayuda">En el teléfono, localhost se refiere al propio teléfono. La dirección puede cambiar cuando cambias de red. No escribas contraseñas en esta dirección.</p><button>Guardar conexión</button></form><p>Para una demostración local se admite HTTP. Para uso fuera de la red local se requiere HTTPS.</p>${base ? '<button class="secundario" data-ir="/entrar">Volver</button>' : ""}` +
+    `<p>Usa la dirección de la computadora que ejecuta el servicio. El teléfono y la computadora deben estar en la misma red.</p><form id="conexion"><label>Dirección del servicio<input type="url" name="url" required value="${esc(base)}" placeholder="http://192.168.100.39:3001" autocapitalize="none" spellcheck="false"></label><p class="ayuda">En el teléfono, localhost se refiere al propio teléfono. La dirección puede cambiar cuando cambias de red. No escribas contraseñas en esta dirección.</p><button>Guardar conexión</button></form><p>Para una demostración local se admite HTTP. Para uso fuera de la red local se requiere HTTPS.</p>${base ? `<button class="secundario" data-ir="${usuario() ? "/reservas" : "/entrar"}">Volver</button>` : ""}` +
     cerrar();
   comun();
   const f = document.querySelector<HTMLFormElement>("#conexion")!;
@@ -185,9 +186,15 @@ function configuracion() {
         configurar(anterior);
         throw new Error("No se pudo guardar la conexión. Reintenta.");
       }
-      aviso = "Conexión guardada. Inicia sesión en este servicio.";
       sucio = false;
-      salir(aviso);
+      if (base === anterior && usuario()) {
+        aviso = "La conexión no cambió. Tu sesión sigue activa.";
+        history.replaceState(null, "", "#/reservas");
+        await mostrar();
+      } else {
+        aviso = "Conexión guardada. Inicia sesión en este servicio.";
+        salir(aviso);
+      }
     });
   };
 }

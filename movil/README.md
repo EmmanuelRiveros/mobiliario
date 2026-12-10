@@ -87,7 +87,7 @@ Fotos y notas se guardan con Filesystem en `Directory.Data`, en el archivo priva
 
 La API del avance 2 no tiene endpoint de fotografías. Por eso las evidencias se identifican expresamente como **locales**, no aparecen en el portal o panel y no se presentan como acuse del servidor. Desinstalar la app o borrar sus datos elimina estas evidencias. Compartir copia abre el selector nativo y requiere que el usuario elija la aplicación destinataria; la app no envía nada por su cuenta. Borrar evidencia exige confirmación y solo borra el archivo local. Para producción harían falta retención, cifrado, autorización y almacenamiento central de adjuntos.
 
-La sesión y el token están en memoria y se eliminan al cerrar sesión o expirar; no se guardan en Preferences ni en el archivo de evidencias. Una respuesta 401 vigente termina el acceso. Cambiar el servidor también cierra la sesión. Preferences solo guarda la dirección del servicio.
+La sesión y el token están en memoria y se eliminan al cerrar sesión o expirar; no se guardan en Preferences ni en el archivo de evidencias. Una respuesta 401 vigente termina el acceso. Cambiar el servidor también cierra la sesión. Volver desde Conexión o guardar la misma dirección conserva la sesión; abrir otra sección o volver de la cámara no implica un nuevo inicio de sesión. La app Android usa una única WebView: no tiene la separación de sesiones por pestaña del navegador. Si Android termina el proceso o se vuelve a abrir completamente la app, se requiere acceso de nuevo, conforme al almacenamiento en memoria. Preferences solo guarda la dirección del servicio.
 
 ## Reutilización
 
@@ -111,3 +111,5 @@ Chrome debe estar instalado para Playwright. `tests/camara.mjs` ejecuta siete ca
 `tests/ejecutar.mjs` comprueba autenticación, filtrado, captura alternativa, persistencia, entrega, recolección, permisos, estados y errores. Los escenarios 503, 401 de expiración y desconexión son simulaciones declaradas en la evidencia. La autorización 403, los cambios de estado, los importes y el acceso del cliente usan el servicio y MySQL reales. `tests/cruzado.mjs` abre las interfaces Angular y React y confirma que muestran devuelta la misma reserva.
 
 Estas capturas de navegador son evidencia técnica de integración; no reemplazan las fotografías de un aparato real que pide la guía. La instalación y la denegación del permiso deben capturarse también en el teléfono del alumno.
+
+Para revisar únicamente la sesión sin modificar reservas ni inventario, ejecuta `npm run test:sesion` desde `movil`, con la vista móvil y el servicio abiertos. Comprueba navegación, retorno de Conexión, conservación al guardar la misma dirección, cierre al cambiar de servicio, salida explícita, recarga y rechazo 401 simulado. Utiliza el navegador aislado y la API real; no sustituye la prueba del APK en Android ni captura fotografías.

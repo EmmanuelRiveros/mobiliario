@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "android:sync": "npm run build && cap sync android",
     "android:abrir": "cap open android",
-    "test": "node tests/ejecutar.mjs && node tests/cruzado.mjs && node tests/camara.mjs"
+    "test": "node tests/ejecutar.mjs && node tests/cruzado.mjs && node tests/camara.mjs",
+    "test:sesion": "node tests/sesion.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.3",

@@ -21,8 +21,12 @@ Aplicación React independiente para clientes del servicio de mobiliario. Usa lo
 | Pedir cancelación | /mis-reservas/:id | POST /reservas/:id/solicitudes-cancelacion |
 | Crear cuenta e iniciar sesión | /registro y /entrar | POST /usuarios, POST /sesiones |
 
-`src/compartido/api.ts` resuelve la URL, el sobre del Avance 2, los errores y la credencial Bearer. La sesión dura lo que autoriza el servidor y se guarda por pestaña. Si la API devuelve 401 al token vigente, la interfaz borra la sesión y avisa. El servidor aplica el acceso por rol y pertenencia. La selección queda disponible mientras se navega en la aplicación, incluido el regreso desde Entrar. Al cerrar sesión se limpia.
+`src/compartido/api.ts` resuelve la URL, el sobre del Avance 2, los errores y la credencial Bearer. La sesión dura lo que autoriza el servidor y se comparte mediante localStorage entre pestañas y ventanas del mismo origen. Se valida el rol cliente, el servidor configurado y el vencimiento absoluto, que no se extiende por abrir otra pestaña. El evento storage sincroniza la sesión; salir o expirar retira el acceso en todas las pestañas. Tras actualizar, se descarta la copia antigua por pestaña y se requiere un primer inicio de sesión. La credencial puede persistir al reiniciar el navegador hasta su vencimiento; Cerrar sesión la elimina. Si la API devuelve 401 al token vigente, la interfaz borra la sesión y avisa. El servidor aplica el acceso por rol y pertenencia. La selección queda disponible mientras se navega en la aplicación, incluido el regreso desde Entrar. Al cerrar sesión se limpia.
 
 La cotización del backend aplica la garantía de 20 % y cuenta las fechas de forma inclusiva. La política de cancelación vigente es la del Avance 2, sin penalización antes de la entrega y con garantía cobrada al entregar. El portal muestra esa política al registrar la solicitud. No hay tramos de devolución por anticipación definidos en el servicio.
 
 Para grabar la entrega, consulta el [guion con tiempos y pantallas](../docs/guion-avance3.md). Las capturas están en [evidencias del Avance 3](../evidencias/avance3).
+
+## Prueba de sesión entre pestañas
+
+Con el servicio, portal y panel abiertos, ejecuta `npm run test:portal --prefix administracion` desde la raíz. La prueba usa un navegador aislado, comprueba nuevas pestañas, recarga, cierre compartido, vencimiento y rechazo real de JWT alterado; también confirma que la sesión administrativa permanece independiente. Lee las credenciales del `.env` y no cambia reservas ni inventario. El caso de vencimiento local es simulado.
