@@ -335,9 +335,9 @@ try {
   ok("Consulta lenta simulada muestra el estado de carga.");
   await p.evaluate(() => {
     const k = "mesa-abierta.administracion";
-    const d = JSON.parse(sessionStorage.getItem(k));
+    const d = JSON.parse(localStorage.getItem(k));
     d.token = d.token.slice(0, -8) + "alterado";
-    sessionStorage.setItem(k, JSON.stringify(d));
+    localStorage.setItem(k, JSON.stringify(d));
   });
   await p.reload();
   await p.waitForURL("**/entrar**");

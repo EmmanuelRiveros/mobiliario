@@ -86,7 +86,7 @@ Mapa completo: [mapa-avance4.md](../docs/mapa-avance4.md) y [mapa SVG](../docs/m
 | Cliente | Mensaje de acceso no autorizado en Entrar; sin navegación del personal | Usar su portal independiente; la API rechaza recursos administrativos con 403 |
 | Administrador | Resumen, artículos, inventario, fuera de servicio, reservas y calendario | Ejecutar las operaciones descritas en la tabla, según el estado y las reglas del servicio |
 
-El guard verifica el perfil real con `/usuarios/me`. El interceptor agrega Authorization únicamente al origen configurado del servicio, y limpia la sesión cuando recibe 401 para la credencial vigente. También se controla el vencimiento temporal. Cerrar sesión borra la credencial y navega a Entrar; el contenido protegido se oculta inmediatamente. La sesión se conserva por pestaña en sessionStorage, separada de la del portal. El guard y los menús ayudan al usuario: la autorización efectiva sigue en el backend.
+El guard verifica el perfil real con `/usuarios/me`. El interceptor agrega Authorization únicamente al origen configurado del servicio, y limpia la sesión cuando recibe 401 para la credencial vigente. También se controla el vencimiento temporal. Cerrar sesión borra la credencial y navega a Entrar; el contenido protegido se oculta inmediatamente. La sesión se comparte mediante localStorage entre pestañas y ventanas del mismo origen del panel, separada de la del portal. El evento storage sincroniza el inicio y el cierre de sesión. Se conserva el vencimiento original y se comprueba que la sesión corresponda al servicio configurado. Al cerrar sesión o recibir un 401 de la credencial vigente, las demás pestañas abandonan el contenido protegido. Tras actualizar desde la versión anterior, recarga el panel e inicia sesión una vez: se descarta la copia antigua de sessionStorage para evitar restaurarla después de cerrar sesión. La credencial puede sobrevivir al cierre del navegador hasta su vencimiento; cerrar sesión la elimina. El guard y los menús ayudan al usuario: la autorización efectiva sigue en el backend.
 
 ## Formularios y operación
 
@@ -123,3 +123,5 @@ Las fotografías son referencias URL o las ilustraciones de ejemplo del proyecto
 - https://angular.dev/guide/routing/route-guards
 - https://angular.dev/guide/http/interceptors
 - https://angular.dev/guide/forms/reactive-forms
+
+La regresión de pestañas se ejecuta desde administracion con `npm run test:sesion`. Usa el panel y el servicio reales, sin crear ni modificar artículos o reservas.

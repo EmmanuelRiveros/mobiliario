@@ -29,21 +29,58 @@ export class Sesion {
   readonly aviso = signal("");
   private vence = 0;
   constructor() {
+    // Retirar la copia anterior por pestaña para que no restaure una sesión cerrada.
+    sessionStorage.removeItem(CLAVE);
+    if (!this.restaurar()) localStorage.removeItem(CLAVE);
+    window.addEventListener("storage", (e) => {
+      if (e.storageArea !== localStorage || (e.key !== CLAVE && e.key !== null))
+        return;
+      if (!this.restaurar()) {
+        this.salir("La sesión se cerró o venció en otra pestaña.");
+      } else if (this.router.url.startsWith("/entrar")) {
+        void this.router.navigateByUrl("/resumen");
+      }
+    });
+  }
+  private leer() {
     try {
-      const d = JSON.parse(sessionStorage.getItem(CLAVE) ?? "null");
-      if (
-        d?.usuario?.rol === "administrador" &&
+      const d = JSON.parse(localStorage.getItem(CLAVE) ?? "null");
+      return d?.usuario?.rol === "administrador" &&
+        typeof d.usuario.id === "string" &&
         typeof d.token === "string" &&
-        d.vence > Date.now()
-      ) {
-        this.usuario.set(d.usuario);
-        this.token.set(d.token);
-        this.vence = d.vence;
-        this.programar();
-      } else sessionStorage.removeItem(CLAVE);
+        !!d.token &&
+        typeof d.vence === "number" &&
+        Number.isFinite(d.vence) &&
+        d.vence > Date.now() &&
+        d.servidor === this.base
+        ? (d as {
+            usuario: Usuario;
+            token: string;
+            vence: number;
+            servidor: string;
+          })
+        : null;
     } catch {
-      sessionStorage.removeItem(CLAVE);
+      return null;
     }
+  }
+  private limpiar() {
+    clearTimeout(this.timer);
+    this.token.set("");
+    this.usuario.set(null);
+    this.vence = 0;
+  }
+  private restaurar() {
+    const d = this.leer();
+    if (!d) {
+      this.limpiar();
+      return false;
+    }
+    this.usuario.set(d.usuario);
+    this.token.set(d.token);
+    this.vence = d.vence;
+    this.programar();
+    return true;
   }
   activa() {
     return (
@@ -54,8 +91,9 @@ export class Sesion {
   }
   private programar() {
     clearTimeout(this.timer);
+    const token = this.token();
     this.timer = setTimeout(
-      () => this.salir("Tu sesión expiró. Inicia sesión de nuevo."),
+      () => this.salir("Tu sesión expiró. Inicia sesión de nuevo.", token),
       Math.max(0, this.vence - Date.now()),
     );
   }
@@ -77,38 +115,50 @@ export class Sesion {
     this.usuario.set(d.usuario);
     this.token.set(d.token);
     this.aviso.set("");
-    sessionStorage.setItem(CLAVE, JSON.stringify({ ...d, vence: this.vence }));
+    localStorage.setItem(
+      CLAVE,
+      JSON.stringify({ ...d, vence: this.vence, servidor: this.base }),
+    );
     this.programar();
   }
-  async verificar() {
+  async verificar(): Promise<boolean> {
+    this.restaurar();
     if (!this.activa()) return false;
+    const token = this.token();
     try {
       const r = await firstValueFrom(
         this.http
           .get<{ datos: Usuario }>(this.base + "/usuarios/me")
           .pipe(timeout(10000)),
       );
+      if (this.leer()?.token !== token) return this.verificar();
       if (r.datos.rol !== "administrador") {
-        this.salir("Tu cuenta no tiene acceso administrativo.");
+        this.salir("Tu cuenta no tiene acceso administrativo.", token);
         return false;
       }
       this.usuario.set(r.datos);
       return true;
     } catch (e) {
+      if (this.leer()?.token !== token) return this.verificar();
       this.salir(
         e instanceof HttpErrorResponse && e.status === 0
           ? "No se pudo verificar la sesión. Revisa el servicio e intenta entrar de nuevo."
           : "La sesión ya no es válida. Inicia sesión de nuevo.",
+        token,
       );
       return false;
     }
   }
-  salir(aviso = "Sesión cerrada.") {
-    clearTimeout(this.timer);
+  salir(aviso = "Sesión cerrada.", tokenEsperado?: string) {
+    // Una respuesta antigua no debe cerrar una sesión nueva abierta en otra pestaña.
+    const actual = this.leer();
+    if (tokenEsperado && actual && actual.token !== tokenEsperado) {
+      this.restaurar();
+      return;
+    }
+    localStorage.removeItem(CLAVE);
     sessionStorage.removeItem(CLAVE);
-    this.token.set("");
-    this.usuario.set(null);
-    this.vence = 0;
+    this.limpiar();
     this.aviso.set(aviso);
     void this.router.navigateByUrl("/entrar");
   }
@@ -128,6 +178,7 @@ export const credencial: HttpInterceptorFn = (req, next) => {
       if (propia && !acceso && e.status === 401 && token && s.token() === token)
         s.salir(
           "La credencial expiró o dejó de ser válida. Inicia sesión de nuevo.",
+          token,
         );
       return throwError(() => e);
     }),

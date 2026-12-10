@@ -5,7 +5,8 @@
   "scripts": {
     "start": "ng serve --host localhost --port 5173",
     "build": "ng build",
-    "test:e2e": "node --env-file=../.env tests/ejecutar.mjs"
+    "test:e2e": "node --env-file=../.env tests/ejecutar.mjs",
+    "test:sesion": "node --env-file=../.env tests/sesion-pestanas.mjs"
   },
   "dependencies": {
     "@angular/common": "22.2.4",
