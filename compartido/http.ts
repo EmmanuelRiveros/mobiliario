@@ -1,4 +1,4 @@
-/** Transporte del portal del avance 3, extraído para reutilizarlo en móvil. */
+/** Transporte del portal, extraído para reutilizarlo en móvil. */
 export type SesionHttp = { token: string };
 export class ErrorApi extends Error {
   constructor(
